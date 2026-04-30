@@ -10,7 +10,11 @@ import {
 
 export function LanguageToggle() {
 	const { i18n } = useTranslation();
-	const currentLanguage = i18n.language.startsWith("ja") ? "ja" : "en";
+	const currentLanguage = i18n.language.startsWith("zh")
+		? "zh-CN"
+		: i18n.language.startsWith("ja")
+			? "ja"
+			: "en";
 
 	const handleLanguageChange = (value: string) => {
 		i18n.changeLanguage(value);
@@ -25,8 +29,9 @@ export function LanguageToggle() {
 				</div>
 			</SelectTrigger>
 			<SelectContent className="font-bold">
-				<SelectItem value="en">English</SelectItem>
-				<SelectItem value="ja">日本語</SelectItem>
+			<SelectItem value="en">English</SelectItem>
+			<SelectItem value="ja">日本語</SelectItem>
+			<SelectItem value="zh-CN">简体中文</SelectItem>
 			</SelectContent>
 		</Select>
 	);
