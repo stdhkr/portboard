@@ -1,0 +1,260 @@
+{
+  "app": {
+    "title": "PORTBOARD",
+    "subtitle": "/// 开源端口管理仪表板"
+  },
+  "table": {
+    "title": "监听端口",
+    "headers": {
+      "port": "端口",
+      "processName": "进程名称",
+      "pid": "PID",
+      "status": "状态",
+      "cpu": "CPU",
+      "memory": "内存",
+      "actions": "操作"
+    },
+    "noResults": "未发现端口",
+    "loading": "正在加载端口...",
+    "error": "端口加载失败",
+    "lastUpdated": "最后更新",
+    "selectedCount": "已选择 {{count}} 个端口",
+    "selectAll": "全选",
+    "deselectAll": "取消全选",
+    "stats": {
+      "loading": "[加载中...]",
+      "info": "[{{filtered}}/{{total}} 端口] [自动刷新: {{interval}}秒] [更新: {{time}}]"
+    }
+  },
+  "search": {
+    "placeholder": "按端口、进程名称或命令路径搜索...",
+    "filters": {
+      "all": "全部",
+      "development": "开发",
+      "database": "数据库",
+      "webServer": "Web 服务器",
+      "applications": "应用程序",
+      "system": "系统",
+      "user": "用户应用"
+    }
+  },
+  "actions": {
+    "kill": "终止",
+    "batchKill": "终止选中",
+    "refresh": "刷新",
+    "openInBrowser": "在浏览器中打开",
+    "copyNetworkUrl": "复制网络地址",
+    "copied": "已复制！",
+    "viewDetails": "查看详情",
+    "openWith": "打开方式...",
+    "copyPath": "复制路径",
+    "stopContainer": "停止容器",
+    "stopCompose": "停止 Compose 项目",
+    "containerShell": "容器终端"
+  },
+  "dialog": {
+    "kill": {
+      "title": "终止进程",
+      "description": "确定要终止该进程吗？",
+      "confirm": "终止进程",
+      "cancel": "取消",
+      "warnings": {
+        "selfPort": "这是 Portboard 服务器自身！",
+        "selfPortDescription": "终止该进程将关闭 Portboard 和当前界面。",
+        "system": "系统进程",
+        "systemDescription": "这是系统进程，终止可能导致系统不稳定。",
+        "development": "开发进程",
+        "developmentDescription": "这看起来是开发服务器或工具。",
+        "activeConnections": "活跃连接",
+        "activeConnectionsDescription": "该端口有 {{count}} 个活跃连接，终止可能中断相关服务。",
+        "docker": "Docker 容器",
+        "dockerDescription": "这是 Docker 容器端口，请使用「停止容器」或「停止 Compose 项目」，而非直接终止 docker-proxy。"
+      },
+      "dockerActions": {
+        "recommended": "/// 推荐操作",
+        "advanced": "/// 高级操作（不推荐）"
+      },
+      "fields": {
+        "process": "进程",
+        "category": "分类",
+        "pid": "PID",
+        "port": "端口",
+        "source": "来源",
+        "cwd": "工作目录"
+      }
+    },
+    "batchKill": {
+      "title": "终止 {{count}} 个进程",
+      "titleWithDocker": "停止/终止 {{count}} 项",
+      "description": "确定要终止以下进程吗？",
+      "descriptionWithDocker": "以下 Docker 容器将被安全停止，其他进程将被终止：",
+      "confirm": "全部终止",
+      "confirmWithDocker": "全部停止/终止",
+      "cancel": "取消",
+      "warnings": {
+        "critical": "注意：包含 Portboard 服务器",
+        "docker": "包含 {{count}} 个 Docker 容器",
+        "system": "包含 {{count}} 个系统进程",
+        "development": "包含 {{count}} 个开发进程",
+        "activeConnections": "{{count}} 个端口存在活跃连接"
+      }
+    },
+    "detail": {
+      "title": "端口详情",
+      "description": "端口 {{port}} 的详细信息",
+      "sections": {
+        "basicInfo": "/// 基本信息",
+        "quickActions": "/// 快捷操作",
+        "connectionStatus": "/// 连接状态",
+        "resourceUsage": "/// 资源占用",
+        "dockerInfo": "/// Docker 信息",
+        "workingDirectory": "/// 工作目录",
+        "projectDirectory": "/// 项目目录",
+        "actions": "/// 操作",
+        "commandPath": "/// 命令路径",
+        "dockerLogs": "/// Docker 日志（最近 {{count}} 行）"
+      },
+      "fields": {
+        "port": "端口",
+        "portHostContainer": "端口（主机:容器）",
+        "protocol": "协议",
+        "address": "地址",
+        "processName": "进程名称",
+        "pid": "PID",
+        "category": "分类",
+        "status": "状态",
+        "activeConnections": "活跃连接",
+        "lastAccessed": "最后访问",
+        "cpuUsage": "CPU 使用率",
+        "memoryUsage": "内存使用量",
+        "memory": "内存",
+        "rss": "RSS",
+        "started": "启动时间",
+        "uptime": "运行时长",
+        "containerName": "容器名称",
+        "image": "镜像",
+        "config": "配置",
+        "containerId": "容器 ID",
+        "portMapping": "端口映射",
+        "composeProject": "Compose 项目",
+        "composeFile": "Compose 文件",
+        "workingDir": "工作目录",
+        "projectDir": "项目目录",
+        "commandPath": "命令路径",
+        "networkUrl": "网络地址"
+      },
+      "values": {
+        "active": "活跃",
+        "idle": "空闲",
+        "notAvailable": "N/A",
+        "none": "无",
+        "justNow": "刚刚",
+        "manualDockerRun": "手动（docker run）",
+        "loading": "加载中...",
+        "unavailable": "不可用"
+      },
+      "buttons": {
+        "openInBrowser": "在浏览器中打开",
+        "copyNetworkUrl": "复制网络地址",
+        "copied": "已复制！",
+        "copy": "复制",
+        "openWith": "打开方式...",
+        "close": "关闭",
+        "killProcess": "终止进程",
+        "stopFollow": "停止跟踪",
+        "follow": "跟踪",
+        "refresh": "刷新"
+      },
+      "labels": {
+        "lines": "行数",
+        "finder": "访达",
+        "ides": "IDE",
+        "terminals": "终端",
+        "openContainerShell": "打开容器终端"
+      },
+      "logs": {
+        "loading": "正在加载日志...",
+        "error": "错误：{{error}}",
+        "noLogs": "暂无日志",
+        "refresh": "刷新",
+        "follow": "跟踪",
+        "pause": "暂停",
+        "lines": "行数"
+      },
+      "toast": {
+        "openingInIDE": "正在 {{name}} 中打开项目...",
+        "openingIn": "正在 {{name}} 中打开...",
+        "openingShell": "正在 {{name}} 中打开终端...",
+        "failedToOpenIDE": "IDE 打开失败",
+        "failedToOpenTerminal": "终端打开失败",
+        "failedToOpenShell": "容器终端打开失败",
+        "failedToOpenBrowser": "浏览器打开失败：{{error}}",
+        "failedToFetchNetworkUrl": "网络地址获取失败：{{error}}"
+      },
+      "footer": {
+        "lastUpdated": "最后更新：{{time}}"
+      }
+    }
+  },
+  "toast": {
+    "killSuccess": "进程已终止",
+    "killError": "进程终止失败：{{error}}",
+    "batchKillSuccess": "已成功终止 {{success}} 个进程",
+    "batchKillPartial": "已终止 {{success}}/{{total}} 个进程（{{failed}} 个失败）",
+    "batchKillError": "进程终止失败",
+    "batchKillWithDocker": "{{containers}} 个容器已停止，{{processes}} 个进程已终止",
+    "dockerStopSuccess": "容器已停止",
+    "dockerStopError": "容器停止失败：{{error}}",
+    "dockerComposeSuccess": "Compose 项目已停止",
+    "dockerComposeError": "Compose 项目停止失败：{{error}}",
+    "browserOpenError": "浏览器打开失败：{{error}}",
+    "networkUrlCopyError": "网络地址复制失败：{{error}}"
+  },
+  "badges": {
+    "portboard": "PORTBOARD",
+    "docker": "DOCKER",
+    "compose": "COMPOSE"
+  },
+  "time": {
+    "days": "{{count}}天",
+    "hours": "{{count}}小时",
+    "minutes": "{{count}}分钟",
+    "seconds": "{{count}}秒"
+  },
+  "connectionStatus": {
+    "active": "活跃",
+    "idle": "空闲",
+    "connection": "个连接",
+    "connections": "个连接"
+  },
+  "portRow": {
+    "buttons": {
+      "openInBrowser": "在浏览器中打开",
+      "kill": "终止"
+    },
+    "docker": {
+      "manualRun": "手动启动（docker run）"
+    },
+    "toast": {
+      "failedToOpenBrowser": "浏览器打开失败：{{error}}"
+    }
+  },
+  "settings": {
+    "notifications": {
+      "on": "通知",
+      "off": "通知",
+      "enabled": "通知已开启 - 新端口开放时将收到通知",
+      "disabled": "通知已关闭",
+      "notSupported": "当前浏览器不支持通知功能",
+      "permissionDenied": "通知权限被拒绝",
+      "tooltip": "新端口通知"
+    }
+  },
+  "notifications": {
+    "newPort": {
+      "title": "新端口已开放",
+      "single": "端口 {{port}} 已被 {{process}} 开放",
+      "multiple": "{{count}} 个新端口已开放：{{ports}}"
+    }
+  }
+}
