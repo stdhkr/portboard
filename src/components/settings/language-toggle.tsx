@@ -29,9 +29,9 @@ export function LanguageToggle() {
 				</div>
 			</SelectTrigger>
 			<SelectContent className="font-bold">
-			<SelectItem value="en">English</SelectItem>
-			<SelectItem value="ja">日本語</SelectItem>
-			<SelectItem value="zh-CN">简体中文</SelectItem>
+				<SelectItem value="en">English</SelectItem>
+				<SelectItem value="ja">日本語</SelectItem>
+				<SelectItem value="zh-CN">简体中文</SelectItem>
 			</SelectContent>
 		</Select>
 	);
